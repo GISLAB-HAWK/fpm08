@@ -189,3 +189,10 @@ Ein Sankey Veränderungsdiagramm wird durch Aufrufen der EnMAP-Box Funktion `Lan
 
 Vergleichen Sie die Werte im Sankey Diagramm mit den Werten in den Änderungsmatrizen i) mit der Anzahl der Pixel und ii) mit der Fläche in ha.
 
+<iframe
+  src='images/sankey_veraenderung_hektar.html'
+  width="100%"
+  height="800"
+  style="border: none;"
+  loading="lazy">
+</iframe>
