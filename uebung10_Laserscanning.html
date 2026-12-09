@@ -8,7 +8,7 @@
 
 <meta name="description" content="Übungsaufgaben für das Modul FPM08 forstliche Fernerkundung">
 
-<title>10&nbsp; Lerneinheit 10: Import und Visualisierung von Airborne Laserscanning(ALS) Daten aus dem Solling – Forstliche Fernerkundung</title>
+<title>10&nbsp; Lerneinheit 10: Import und Visualisierung von Airborne Laserscanning (ALS) Daten aus dem Solling – Forstliche Fernerkundung</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -90,7 +90,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Pfad"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./uebung10_Laserscanning.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Lerneinheit 10: Import und Visualisierung von Airborne Laserscanning(ALS) Daten aus dem Solling</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Pfad"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./uebung10_Laserscanning.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Lerneinheit 10: Import und Visualisierung von Airborne Laserscanning (ALS) Daten aus dem Solling</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Suchen" onclick="window.quartoOpenSearch();">
@@ -181,7 +181,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./uebung10_Laserscanning.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Lerneinheit 10: Import und Visualisierung von Airborne Laserscanning(ALS) Daten aus dem Solling</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Lerneinheit 10: Import und Visualisierung von Airborne Laserscanning (ALS) Daten aus dem Solling</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -225,7 +225,7 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#lernziele-aufgabenstellung" id="toc-lernziele-aufgabenstellung" class="nav-link active" data-scroll-target="#lernziele-aufgabenstellung"><span class="header-section-number">10.1</span> Lernziele &amp; Aufgabenstellung</a></li>
-  <li><a href="#aufgabe-0-anlegen-eine-neuen-qgis-projektes-und-kontrolle-des-nutzerprofils" id="toc-aufgabe-0-anlegen-eine-neuen-qgis-projektes-und-kontrolle-des-nutzerprofils" class="nav-link" data-scroll-target="#aufgabe-0-anlegen-eine-neuen-qgis-projektes-und-kontrolle-des-nutzerprofils"><span class="header-section-number">10.2</span> Aufgabe 0: Anlegen eine neuen QGIS-Projektes und Kontrolle des Nutzerprofils</a></li>
+  <li><a href="#aufgabe-0-anlegen-eine-neuen-qgis-projektes" id="toc-aufgabe-0-anlegen-eine-neuen-qgis-projektes" class="nav-link" data-scroll-target="#aufgabe-0-anlegen-eine-neuen-qgis-projektes"><span class="header-section-number">10.2</span> Aufgabe 0: Anlegen eine neuen QGIS-Projektes</a></li>
   <li><a href="#aufgabe-01-download-und-import-der-geodaten" id="toc-aufgabe-01-download-und-import-der-geodaten" class="nav-link" data-scroll-target="#aufgabe-01-download-und-import-der-geodaten"><span class="header-section-number">10.3</span> Aufgabe 01: Download und Import der Geodaten</a>
   <ul class="collapse">
   <li><a href="#als-daten" id="toc-als-daten" class="nav-link" data-scroll-target="#als-daten"><span class="header-section-number">10.3.1</span> <strong>ALS-Daten</strong></a></li>
@@ -249,7 +249,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Lerneinheit 10: Import und Visualisierung von Airborne Laserscanning(ALS) Daten aus dem Solling</span></h1>
+<h1 class="title"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Lerneinheit 10: Import und Visualisierung von Airborne Laserscanning (ALS) Daten aus dem Solling</span></h1>
 </div>
 
 
@@ -273,6 +273,7 @@ B.Sc. Forstwirtschaft an der HAWK Göttingen.
 
 Autor: Paul Magdon
 Datum: 2025-11-29
+Letztes Update: 2026-12-09 (Hans Fuchs)
 Lizenz: Creative Commons BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
 
 -->
@@ -282,10 +283,10 @@ Lizenz: Creative Commons BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc
 <p><strong>Lernziele</strong></p>
 <p>Die Studierenden sollen:</p>
 <ul>
-<li>Ein ALS-Datensatz in QGIS importieren</li>
+<li>Einen ALS-Datensatz in QGIS importieren</li>
 <li>Eigenschaften des ALS-Datensatzes untersuchen</li>
 <li>Eine 3D-Karte zum Visualisieren der Punktwolke anlegen</li>
-<li>Eine 2D-Transekt der Punktwolke anlegen und Einzelbaumhöhen bestimmen</li>
+<li>Einen 2D-Transekt der Punktwolke anlegen und Einzelbaumhöhen bestimmen</li>
 </ul>
 <p><strong>Aufgaben</strong></p>
 <ol type="1">
@@ -296,22 +297,34 @@ Lizenz: Creative Commons BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc
 <li>Erstellen eines 2D Profils zur Bestimmung der Bestandeshöhe</li>
 </ol>
 </section>
-<section id="aufgabe-0-anlegen-eine-neuen-qgis-projektes-und-kontrolle-des-nutzerprofils" class="level2" data-number="10.2">
-<h2 data-number="10.2" class="anchored" data-anchor-id="aufgabe-0-anlegen-eine-neuen-qgis-projektes-und-kontrolle-des-nutzerprofils"><span class="header-section-number">10.2</span> Aufgabe 0: Anlegen eine neuen QGIS-Projektes und Kontrolle des Nutzerprofils</h2>
-<p>Folgen sie der Anleitung aus LE01 <a href="uebung01.html#sec-projekt_management" class="quarto-xref"><span>Kapitel 1.3</span></a> um eine neue Ordnerstruktur und ein neues QGIS-Projekt für LE10 anzulegen. In der Übung bietet es sich an den Ordner <em>“daten”</em> weiter in die Unterordner <em>“vektor”</em> und <em>“raster”</em> zu unterteilen.</p>
-<p>Prüfen sie außerdem ob Ihr Nutzerprofil korrekt geladen wurde und ob die OTB-Funktionen im Werkzeugkasten vorhanden sind. Sollte dies nicht der Fall sein stellen sie ihr gesichertes Nutzerprofil wieder her (siehe auch LE01 <a href="uebung01.html#sec-nutzerprofil" class="quarto-xref"><span>Kapitel 1.2.4</span></a>).</p>
+<section id="aufgabe-0-anlegen-eine-neuen-qgis-projektes" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="aufgabe-0-anlegen-eine-neuen-qgis-projektes"><span class="header-section-number">10.2</span> Aufgabe 0: Anlegen eine neuen QGIS-Projektes</h2>
+<p>Folgen Sie der Anleitung aus LE01 <a href="uebung01.html#sec-projekt_management" class="quarto-xref"><span>Kapitel 1.3</span></a>, um eine neue Ordnerstruktur und ein neues QGIS-Projekt für LE10 anzulegen mit dem Unterordner <em>“daten”</em>.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warnung</span>Achtung: Dateipfade für Punktwolken
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>QGIS kann unter Windows <code>.laz</code>- bzw. <code>.copc.laz</code>-Dateien oft nicht laden oder verarbeiten, wenn der Dateipfad <strong>Leerzeichen</strong>, <strong>Umlaute (ä, ö, ü, ß)</strong> oder andere <strong>Sonderzeichen</strong> enthält. Speichern Sie die Punktwolken daher in einem Ordner, dessen Pfad nur Buchstaben ohne Umlaute, Ziffern, <code>_</code> und <code>-</code> enthält, z. B. <code>D:\LE10\daten\ALS_Solling_2023.copc.laz</code>.</p>
+</div>
+</div>
 </section>
 <section id="aufgabe-01-download-und-import-der-geodaten" class="level2" data-number="10.3">
 <h2 data-number="10.3" class="anchored" data-anchor-id="aufgabe-01-download-und-import-der-geodaten"><span class="header-section-number">10.3</span> Aufgabe 01: Download und Import der Geodaten</h2>
 <section id="als-daten" class="level3" data-number="10.3.1">
 <h3 data-number="10.3.1" class="anchored" data-anchor-id="als-daten"><span class="header-section-number">10.3.1</span> <strong>ALS-Daten</strong></h3>
-<p>Laden sie sich die ALS-Daten für das Jahr 2023 aus dem Solling (<em>“<em>ALS_Solling_2023.copc.laz</em>”</em>) herunter und legen sie die Datei in ihr Projektordner ab.</p>
+<p>Laden Sie die ALS-Daten für das Jahr 2023 aus dem Solling (<em>“<em>ALS_Solling_2023.copc.laz</em>”</em>) herunter und legen sie die Datei in Ihren Projektordner ab.</p>
 <p><a href="https://cloud.hawk.de/index.php/s/Lp4E6kfJKJak7Wq" class="uri">https://cloud.hawk.de/index.php/s/Lp4E6kfJKJak7Wq</a></p>
-<p>Importieren sie die ALS-Daten in ihr QGIS-Projekt.</p>
+<p>Importieren Sie die ALS-Daten in Ihr QGIS-Projekt.</p>
 </section>
 <section id="luftbilder" class="level3" data-number="10.3.2">
 <h3 data-number="10.3.2" class="anchored" data-anchor-id="luftbilder"><span class="header-section-number">10.3.2</span> <strong>Luftbilder</strong></h3>
-<p>Bei der Befliegung im Sommer 2023 wurden im Flugzeug neben dem LiDAR-Sensor auch eine digitale Luftbildkamera verwendet um gleichzeitig LiDAR- und Luftbildaufnahmen anzufertigen. Das digitale Orthophoto (DOP) hat eine sehr hohe räumliche Auflösung von 7cm. Sie können es sich als WMS-Layer in QGIS einbinden (siehe dazu: <a href="uebung03.html#sec-wms" class="quarto-xref"><span>Kapitel 3.4</span></a>}. Die URL-Adresse des WMS-Layers des Luftbildes ist:</p>
+<p>Bei der Befliegung im Sommer 2023 wurden im Flugzeug neben dem LiDAR-Sensor auch eine digitale Luftbildkamera verwendet, um gleichzeitig LiDAR- und Luftbildaufnahmen anzufertigen. Das digitale Orthophoto (DOP) hat eine sehr hohe räumliche Auflösung von 7cm. Sie können es als WMS-Layer in QGIS einbinden (siehe dazu: <a href="uebung03.html#sec-wms" class="quarto-xref"><span>Kapitel 3.4</span></a>}. Die URL-Adresse des WMS-Layers des Luftbildes ist:</p>
 <p>https://gislab.hawk.de/public/0X1A4MLEZ27S/RGB</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -333,18 +346,18 @@ Tipp
 <h2 data-number="10.4" class="anchored" data-anchor-id="aufgabe-02-untersuchung-der-eigenschaften-des-als-datensatzes"><span class="header-section-number">10.4</span> Aufgabe 02: Untersuchung der Eigenschaften des ALS-Datensatzes</h2>
 <section id="d-darstellung-der-als-daten" class="level3" data-number="10.4.1">
 <h3 data-number="10.4.1" class="anchored" data-anchor-id="d-darstellung-der-als-daten"><span class="header-section-number">10.4.1</span> 2D Darstellung der ALS-Daten</h3>
-<p>Nach dem Import der ALS-Daten werden diese als einzelne Punkte im QGIS angezeigt. Standardmäßig werden die Punkte nach ihrer Klasse eingefärbt. Unter Layer-&gt;Eigenschaften-&gt;Symbolisierung können auch andere Visualisierung gewählt werden. Test sie die verschiedenen Darstellungsmöglichkeiten.</p>
+<p>Nach dem Import der ALS-Daten werden diese als einzelne Punkte im QGIS angezeigt. Standardmäßig werden die Punkte nach ihrer Klasse eingefärbt. Unter Layer-&gt;Eigenschaften-&gt;Symbolisierung können auch andere Visualisierung gewählt werden. Testen Sie verschiedene Darstellungsmöglichkeiten.</p>
 </section>
 <section id="kontrolle-korrektur-des-koordinatenbezugssystems" class="level3" data-number="10.4.2">
 <h3 data-number="10.4.2" class="anchored" data-anchor-id="kontrolle-korrektur-des-koordinatenbezugssystems"><span class="header-section-number">10.4.2</span> Kontrolle &amp; Korrektur des Koordinatenbezugssystems</h3>
-<p>Im ersten Schritt werden die Metadaten der ALS-Daten überprüft. Öffnen sie dazu die Layereigenschaften und betrachten sie die dort angegeben Informationen:</p>
+<p>Im ersten Schritt werden die Metadaten der ALS-Daten überprüft. Öffnen Sie dazu die Layereigenschaften und betrachten Sie die dort angegeben Informationen:</p>
 <p><img src="images/LE10_Layereigenschaften.png" class="img-fluid"></p>
-<p>Insgesamt enthält der Datensatz 16,7 Millionen Punkte, allerdings ist kein Koordinatenbezugsystem angegeben. Für die spätere Verarbeitung ist es wichtig, dass ein korrektes KBS zugewiesen wird. Dies kann mit den Punktwolkenverarbeitungswerkzeugen in QGIS wie folgt zugewiesen werden:</p>
+<p>Insgesamt enthält der Datensatz 16,7 Millionen Punkte, allerdings ist kein Koordinatenbezugsystem (KBS) angegeben. Für die spätere Verarbeitung ist es wichtig, dass ein korrektes KBS zugewiesen wird. Dies kann mit den Punktwolkenverarbeitungswerkzeugen in QGIS wie folgt zugewiesen werden:</p>
 <div style="border: 2px solid #afca0b; background-color: #fafafa; padding: 8px;">
 <p><code>Verarbeitungswerkzeuge</code> → <code>Punktwolkendatenverwaltung</code> → <code>Projektion zuweisen</code></p>
-<p>In der Funktion wählen wir dann das Koordinatensystem EPSG:25832 und speichern die Punktwolke unter <em>ALS_Solling_2023_UTM32N.laz</em></p>
+<p>In der Funktion wählen wir das Koordinatensystem EPSG:25832 und speichern die Punktwolke unter <em>ALS_Solling_2023_UTM32N.laz</em></p>
 </div>
-<p>Nach dem sie die Punktwolke mit den korrekten KBS-Informationen geladen haben, können sie die andere Punktwolke aus dem QGIS-Projekt entfernen.</p>
+<p>Nach dem Sie die Punktwolke mit den korrekten KBS-Informationen geladen haben, können Sie die andere Punktwolke aus dem QGIS-Projekt entfernen.</p>
 </section>
 <section id="untersuchung-der-punktverteilung-und-berechnung-der-punktwolkendichte" class="level3" data-number="10.4.3">
 <h3 data-number="10.4.3" class="anchored" data-anchor-id="untersuchung-der-punktverteilung-und-berechnung-der-punktwolkendichte"><span class="header-section-number">10.4.3</span> Untersuchung der Punktverteilung und Berechnung der Punktwolkendichte</h3>
@@ -369,32 +382,32 @@ Vorsicht
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>AChtung: Sie müssen als Input die Datei <em>ALS_Solling_2023_UTM32N.copc.laz verwenden.</em> Sollte die noch nicht in Ihrem Projekt sein finden sie sie in ihrem Ordner Daten/Vektor.</p>
+<p>Achtung: Sie müssen als Input die Datei <em>ALS_Solling_2023_UTM32N.copc.laz verwenden.</em> Sollte die noch nicht in Ihrem Projekt sein finden Sie sie in ihrem Unterordner <em>daten</em>.</p>
 </div>
 </div>
 <div style="border: 2px solid #afca0b; background-color: #fafafa; padding: 8px;">
 <p><code>Verarbeitungswerkzeuge</code> → <code>Punktwolkenentnahme</code> → <code>Filter</code></p>
 </div>
-<p>In der Funktion kann eine Filterausdruck angegeben werden. Zur Filterung auf die jeweils ersten Returns (First return) setzen wir den Filter <code>ReturnNumber = 1</code> und speichern die gefilterte Punktwolke temporär.</p>
+<p>In der Funktion kann ein Filterausdruck angegeben werden. Zur Filterung auf die jeweils ersten Returns (First return) setzen wir den Filter <code>ReturnNumber = 1</code> und speichern die gefilterte Punktwolke temporär.</p>
 <p><img src="images/LE10_punktwolkenfilter.png" class="img-fluid"></p>
 <p>Zur Bestimmung der Punktwolkendichte pro m² muss die Fläche in 1m² große Kacheln geteilt werden und pro Kacheln die Anzahl der Firstreturn-Punkte gezählt werden. QGIS bietet dazu eine Funktion an:</p>
 <div style="border: 2px solid #afca0b; background-color: #fafafa; padding: 8px;">
 <p><code>Verarbeitungswerkzeuge</code> → <code>Punktwolkenentnahme</code> → <code>Dichte</code></p>
 </div>
-<p>Wenden sie diese Funktion mit folgenden Einstellungen an und speichern die das Ergebnis in ihrem Projektordner unter <em>punktwolkendichteraster.tif</em> ab:</p>
+<p>Wenden Sie diese Funktion mit folgenden Einstellungen an und speichern Sie das Ergebnis in ihrem Projektordner unter <em>punktwolkendichteraster.tif</em> ab:</p>
 <p><img src="images/LE10_punktwolkendichteraster.png" class="img-fluid"></p>
-<p>Laden sie das Punktwolkendichteraster in Ihr Projekt und wählen sie die Darstellung als “Einzelkanalpseudofarbe” mit einer ansprechenden Farbverlauf aus.</p>
+<p>Laden sie das Punktwolkendichteraster in Ihr Projekt und wählen Sie die Darstellung als “Einzelkanalpseudofarbe” mit einem ansprechenden Farbverlauf aus.</p>
 <p><img src="images/LE10_punktwolkendichteraster_ergebnis.png" class="img-fluid"></p>
 <div style="border: 3px solid #ff8a0b; background-color: #ffffff; padding: 8px;">
 <p><strong>Frage:</strong></p>
 <ol type="1">
-<li><em>Welche Muster der Punktwolkendichte können sie in der Karte feststellen und wie können diese erklärt werden?</em></li>
+<li><em>Welche Muster der Punktwolkendichte können Sie in der Karte feststellen und wie können diese erklärt werden?</em></li>
 </ol>
 </div>
 </section>
 <section id="kontrolle-der-einzelpunktinformationen" class="level3" data-number="10.4.4">
 <h3 data-number="10.4.4" class="anchored" data-anchor-id="kontrolle-der-einzelpunktinformationen"><span class="header-section-number">10.4.4</span> Kontrolle der Einzelpunktinformationen</h3>
-<p>Zoomen sie anschließend in die Punktwolke rein. Mithilfe des Infotools können sie Informationen zu einzelnen Punkten anzeigen lassen. Beantworten sie folgende Fragen:</p>
+<p>Zoomen Sie anschließend in die Punktwolke rein. Mithilfe des Infotools können sie Informationen zu einzelnen Punkten anzeigen lassen. Beantworten sie folgende Fragen:</p>
 <div style="border: 3px solid #ff8a0b; background-color: #ffffff; padding: 8px;">
 <p><strong>Fragen:</strong></p>
 <ol type="1">
@@ -406,24 +419,37 @@ Vorsicht
 </section>
 <section id="aufgabe-03-erstellen-einer-3d-karte" class="level2" data-number="10.5">
 <h2 data-number="10.5" class="anchored" data-anchor-id="aufgabe-03-erstellen-einer-3d-karte"><span class="header-section-number">10.5</span> Aufgabe 03: Erstellen einer 3D Karte</h2>
-<p>Im nächsten Schritt soll eine 3D-Karte der Punktwolke angefertigt werden. Dazu kann unter Ansicht-&gt; 3D-Kartenansichten-&gt; Neue 3D-Kartenansicht eine 3D Ansicht angelegt werden. Diese erscheint zunächst in einem neuen QGIS-Fenster und enthält die Layer die auch in der 2D Ansicht aktiviert sind. Das Luftbild wird flach und deutlich unterhalb der Punktwolke angezeigt. Das kann in den Konfigurationen (Schraubenschlüsselsymbol) geändert werden. Dort muss der Geländetyp umgestellt werden. Da wir kein eigenen Geländemodell haben, nutzen wir die Option “online”. Zusätzlich können für die Darstellung der Punkte die Effekte: <em>“Schatten anzeigen”</em>, <em>“Eye-Dome-Lightning”</em> und <em>“Umgebungsverdeckung aktiviert”</em> werden, um die Darstellung zu verbessern.</p>
+<p>Im nächsten Schritt soll eine 3D-Karte der Punktwolke angefertigt werden. Dazu kann unter Ansicht-&gt; 3D-Kartenansichten-&gt; Neue 3D-Kartenansicht eine 3D Ansicht angelegt werden. Diese erscheint zunächst in einem neuen QGIS-Fenster und enthält die Layer, die auch in der 2D Ansicht aktiviert sind. Das Luftbild wird flach und deutlich unterhalb der Punktwolke angezeigt. Das kann in den Konfigurationen (Schraubenschlüsselsymbol) geändert werden. Dort muss der Geländetyp umgestellt werden. Da wir kein eigenes Geländemodell haben, nutzen wir die Option “online”. Zusätzlich können für die Darstellung der Punkte die Effekte: <em>“Schatten anzeigen”</em>, <em>“Eye-Dome-Lightning”</em> und <em>“Umgebungsverdeckung aktiviert”</em> werden, um die Darstellung zu verbessern.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/LE10_3D_Map.png" class="img-fluid figure-img"></p>
 <figcaption>3D Ansicht der Punktwolke und des Luftbildes</figcaption>
 </figure>
 </div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warnung</span>Achtung: Absturz bei der Abfrage von WMS-Layern
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Der 3D Viewer in QGIS 3.4 ist noch nicht vollständig stabil und kann abstürzen, wenn Sie mit dem Werkzeug <strong>Objekte abfragen</strong> auf einen WMS-Layer in der Kartenansicht klicken, während eine <strong>3D-Kartenansicht</strong> geöffnet ist. Schließen Sie deshalb die 3D-Kartenansicht, bevor Sie WMS-Layer abfragen. Speichern Sie Ihr Projekt außerdem regelmäßig.</p>
+</div>
+</div>
 </section>
 <section id="aufgabe-04-zuschneiden-der-punktwolke-auf-bestandesgrenzen" class="level2" data-number="10.6">
 <h2 data-number="10.6" class="anchored" data-anchor-id="aufgabe-04-zuschneiden-der-punktwolke-auf-bestandesgrenzen"><span class="header-section-number">10.6</span> Aufgabe 04: Zuschneiden der Punktwolke auf Bestandesgrenzen</h2>
-<p>Im nächsten Schritt soll die Punktwolke auf die Grenzen eines Bestands zugeschnitten werden. Dazu muss eine neues Geopackage uebung10.gpkg mit einem Polygonlayer “<em>Bestandesgrenzen”</em> und dem KBS 25832 angelegt werden. Anschließen erfassen sie manuell auf Basis des Luftbildes einen Fichtenbestand.</p>
+<p>Im nächsten Schritt soll die Punktwolke auf die Grenzen eines Bestands zugeschnitten werden. Dazu muss eine neues Geopackage uebung10.gpkg mit einem Polygonlayer “<em>Bestandesgrenzen”</em> und dem KBS EPSG:25832 angelegt werden. Anschließen digitalisieren Sie einen Fichtenbestand auf Basis des Luftbildes.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/LE10_Fichtenbestand.png" class="img-fluid figure-img"></p>
 <figcaption>Ausgewählter Fichtenbestand</figcaption>
 </figure>
 </div>
-<p>Nach dem das Geopackage mit der Grenze des Bestandes angelegt ist kann die Punktwolke auf diesen Bereich mit folgendem Werkzeug zugeschnitten werde:</p>
+<p>Nach dem das Geopackage mit der Grenze des Bestandes angelegt ist, kann die Punktwolke auf diesen Bereich mit folgendem Werkzeug zugeschnitten werde:</p>
 <div style="border: 2px solid #afca0b; background-color: #fafafa; padding: 8px;">
 <p><code>Verarbeitungswerkzeuge</code> → <code>Punktwolkendatenverwaltung</code> → <code>zuschneiden</code></p>
 </div>
@@ -431,11 +457,11 @@ Vorsicht
 </section>
 <section id="sec-hoehenprofile" class="level2" data-number="10.7">
 <h2 data-number="10.7" class="anchored" data-anchor-id="sec-hoehenprofile"><span class="header-section-number">10.7</span> Aufgabe 05: Erstellen eines 2D-Profils zur Bestimmung der Bestandeshöhen</h2>
-<p>QGIS bietet die Funktion 2D Transkete auch Höhenprofile genannt, für Punktwolkendaten zu erstellen. Diese Funktion ist sehr gut geeignet um Bestandesstrukturen zu analysieren (z.B. Schichtigkeit) oder Höhen von Beständen oder Einzelbäumen manuell zu vermessen. Ein neues Höhenprofil kann wie folgt angelegt werden:</p>
+<p>QGIS bietet die Funktion <em>Geländehöhenprofil</em> an, um ein Transekt der Punktwolkendaten im Profil darzustellen. Diese Funktion ist sehr gut geeignet, um Bestandesstrukturen zu analysieren (z.B. Schichtigkeit) oder Höhen von Beständen oder Einzelbäumen manuell zu vermessen. Ein neues Höhenprofil kann wie folgt angelegt werden:</p>
 <div style="border: 2px solid #afca0b; background-color: #fafafa; padding: 8px;">
 <p><code>Ansicht</code> → <code>Geländehöhenprofil</code></p>
 </div>
-<p>Dies öffnet ein neues Fenster in QGIS in dem das Profil dargestellt werden kann. Zum anlegen eines neuen Profile muss zunächst die Funktion “Kurve aufnehmen” gewählt werden und anschließend in der Karte eine Linie digitalisiert werden, entlang derer das Höhenprofil gezeichnet werden soll. Legen sie das Profil am besten längst durch den Fichtenbestand.</p>
+<p>Dieses öffnet ein neues Fenster in QGIS, in dem das Profil dargestellt werden kann. Zum Anlegen eines neuen Profile muss zunächst die Funktion “Kurve aufnehmen” gewählt werden und anschließend in der Karte eine Linie digitalisiert werden, entlang derer das Höhenprofil gezeichnet werden soll. Legen Sie das Profil am besten längst durch den Fichtenbestand.</p>
 <p><img src="images/LE10_Hoehenprofil.png" class="img-fluid"></p>
 <p>Nutzen sie im Geländehöhenprofil das Messwerkzeug um folgende Fragen zu bestimmen:</p>
 <div style="border: 3px solid #ff8a0b; background-color: #ffffff; padding: 8px;">
