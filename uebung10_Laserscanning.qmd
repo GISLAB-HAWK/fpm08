@@ -6,12 +6,13 @@ B.Sc. Forstwirtschaft an der HAWK Göttingen.
 
 Autor: Paul Magdon
 Datum: 2025-11-29
+Letztes Update: 2026-12-09 (Hans Fuchs)
 Lizenz: Creative Commons BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
 
 -->
 ```
 
-# Lerneinheit 10: Import und Visualisierung von Airborne Laserscanning(ALS) Daten aus dem Solling
+# Lerneinheit 10: Import und Visualisierung von Airborne Laserscanning (ALS) Daten aus dem Solling
 
 ![](images/LE10_cover.png){width="1435"}
 
@@ -21,10 +22,10 @@ Lizenz: Creative Commons BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc
 
 Die Studierenden sollen:
 
--   Ein ALS-Datensatz in QGIS importieren
+-   Einen ALS-Datensatz in QGIS importieren
 -   Eigenschaften des ALS-Datensatzes untersuchen
 -   Eine 3D-Karte zum Visualisieren der Punktwolke anlegen
--   Eine 2D-Transekt der Punktwolke anlegen und Einzelbaumhöhen bestimmen
+-   Einen 2D-Transekt der Punktwolke anlegen und Einzelbaumhöhen bestimmen
 
 **Aufgaben**
 
@@ -34,32 +35,37 @@ Die Studierenden sollen:
 4.  Zuschneiden der Punktwolke für einzelne Bestände
 5.  Erstellen eines 2D Profils zur Bestimmung der Bestandeshöhe
 
-## Aufgabe 0: Anlegen eine neuen QGIS-Projektes und Kontrolle des Nutzerprofils
+## Aufgabe 0: Anlegen eine neuen QGIS-Projektes
 
-Folgen sie der Anleitung aus LE01 @sec-projekt_management um eine neue Ordnerstruktur und ein neues
-QGIS-Projekt für LE10 anzulegen. In der Übung bietet es sich an den Ordner *"daten"* weiter in die
-Unterordner *"vektor"* und *"raster"* zu unterteilen.
+Folgen Sie der Anleitung aus LE01 @sec-projekt_management, um eine neue Ordnerstruktur und ein neues
+QGIS-Projekt für LE10 anzulegen mit dem Unterordner *"daten"*.
 
-Prüfen sie außerdem ob Ihr Nutzerprofil korrekt geladen wurde und ob die OTB-Funktionen im
-Werkzeugkasten vorhanden sind. Sollte dies nicht der Fall sein stellen sie ihr gesichertes
-Nutzerprofil wieder her (siehe auch LE01 @sec-nutzerprofil).
+::: {.callout-warning}
+## Achtung: Dateipfade für Punktwolken
+
+QGIS kann unter Windows `.laz`- bzw. `.copc.laz`-Dateien oft nicht laden oder
+verarbeiten, wenn der Dateipfad **Leerzeichen**, **Umlaute (ä, ö, ü, ß)** oder
+andere **Sonderzeichen** enthält. Speichern Sie die Punktwolken daher in einem
+Ordner, dessen Pfad nur Buchstaben ohne Umlaute, Ziffern, `_` und `-`
+enthält, z. B. `D:\LE10\daten\ALS_Solling_2023.copc.laz`.
+:::
 
 ## Aufgabe 01: Download und Import der Geodaten
 
 ### **ALS-Daten**
 
-Laden sie sich die ALS-Daten für das Jahr 2023 aus dem Solling (*"*ALS_Solling_2023.copc.laz*"*)
-herunter und legen sie die Datei in ihr Projektordner ab.
+Laden Sie die ALS-Daten für das Jahr 2023 aus dem Solling (*"*ALS_Solling_2023.copc.laz*"*)
+herunter und legen sie die Datei in Ihren Projektordner ab.
 
 <https://cloud.hawk.de/index.php/s/Lp4E6kfJKJak7Wq>
 
-Importieren sie die ALS-Daten in ihr QGIS-Projekt.
+Importieren Sie die ALS-Daten in Ihr QGIS-Projekt.
 
 ### **Luftbilder**
 
 Bei der Befliegung im Sommer 2023 wurden im Flugzeug neben dem LiDAR-Sensor auch eine digitale
-Luftbildkamera verwendet um gleichzeitig LiDAR- und Luftbildaufnahmen anzufertigen. Das digitale
-Orthophoto (DOP) hat eine sehr hohe räumliche Auflösung von 7cm. Sie können es sich als WMS-Layer in
+Luftbildkamera verwendet, um gleichzeitig LiDAR- und Luftbildaufnahmen anzufertigen. Das digitale
+Orthophoto (DOP) hat eine sehr hohe räumliche Auflösung von 7cm. Sie können es als WMS-Layer in
 QGIS einbinden (siehe dazu: @sec-wms}. Die URL-Adresse des WMS-Layers des Luftbildes ist:
 
 https://gislab.hawk.de/public/0X1A4MLEZ27S/RGB
@@ -77,27 +83,27 @@ https://opendata.lgln.niedersachsen.de/doorman/noauth/dop_wms
 
 Nach dem Import der ALS-Daten werden diese als einzelne Punkte im QGIS angezeigt. Standardmäßig
 werden die Punkte nach ihrer Klasse eingefärbt. Unter Layer-\>Eigenschaften-\>Symbolisierung können
-auch andere Visualisierung gewählt werden. Test sie die verschiedenen Darstellungsmöglichkeiten.
+auch andere Visualisierung gewählt werden. Testen Sie verschiedene Darstellungsmöglichkeiten.
 
 ### Kontrolle & Korrektur des Koordinatenbezugssystems
 
-Im ersten Schritt werden die Metadaten der ALS-Daten überprüft. Öffnen sie dazu die
-Layereigenschaften und betrachten sie die dort angegeben Informationen:
+Im ersten Schritt werden die Metadaten der ALS-Daten überprüft. Öffnen Sie dazu die
+Layereigenschaften und betrachten Sie die dort angegeben Informationen:
 
 ![](images/LE10_Layereigenschaften.png)
 
-Insgesamt enthält der Datensatz 16,7 Millionen Punkte, allerdings ist kein Koordinatenbezugsystem
+Insgesamt enthält der Datensatz 16,7 Millionen Punkte, allerdings ist kein Koordinatenbezugsystem (KBS)
 angegeben. Für die spätere Verarbeitung ist es wichtig, dass ein korrektes KBS zugewiesen wird. Dies
 kann mit den Punktwolkenverarbeitungswerkzeugen in QGIS wie folgt zugewiesen werden:
 
 ::: {style="border: 2px solid #afca0b; background-color: #fafafa; padding: 8px;"}
 `Verarbeitungswerkzeuge` → `Punktwolkendatenverwaltung` → `Projektion zuweisen`
 
-In der Funktion wählen wir dann das Koordinatensystem EPSG:25832 und speichern die Punktwolke unter
+In der Funktion wählen wir das Koordinatensystem EPSG:25832 und speichern die Punktwolke unter
 *ALS_Solling_2023_UTM32N.laz*
 :::
 
-Nach dem sie die Punktwolke mit den korrekten KBS-Informationen geladen haben, können sie die andere
+Nach dem Sie die Punktwolke mit den korrekten KBS-Informationen geladen haben, können Sie die andere
 Punktwolke aus dem QGIS-Projekt entfernen.
 
 ### Untersuchung der Punktverteilung und Berechnung der Punktwolkendichte
@@ -120,15 +126,15 @@ berücksichtigt werden. Daher muss die Punktwolke zunächst gefiltert werden, so
 erste Punkt/Return enthalten ist. Dies kann mithilfe der Filterfunktion durchgeführt werden.
 
 ::: callout-caution
-AChtung: Sie müssen als Input die Datei *ALS_Solling_2023_UTM32N.copc.laz verwenden.* Sollte die
-noch nicht in Ihrem Projekt sein finden sie sie in ihrem Ordner Daten/Vektor.
+Achtung: Sie müssen als Input die Datei *ALS_Solling_2023_UTM32N.copc.laz verwenden.* Sollte die
+noch nicht in Ihrem Projekt sein finden Sie sie in ihrem Unterordner *daten*.
 :::
 
 ::: {style="border: 2px solid #afca0b; background-color: #fafafa; padding: 8px;"}
 `Verarbeitungswerkzeuge` → `Punktwolkenentnahme` → `Filter`
 :::
 
-In der Funktion kann eine Filterausdruck angegeben werden. Zur Filterung auf die jeweils ersten
+In der Funktion kann ein Filterausdruck angegeben werden. Zur Filterung auf die jeweils ersten
 Returns (First return) setzen wir den Filter `ReturnNumber = 1` und speichern die gefilterte
 Punktwolke temporär.
 
@@ -141,26 +147,26 @@ pro Kacheln die Anzahl der Firstreturn-Punkte gezählt werden. QGIS bietet dazu 
 `Verarbeitungswerkzeuge` → `Punktwolkenentnahme` → `Dichte`
 :::
 
-Wenden sie diese Funktion mit folgenden Einstellungen an und speichern die das Ergebnis in ihrem
+Wenden Sie diese Funktion mit folgenden Einstellungen an und speichern Sie das Ergebnis in ihrem
 Projektordner unter *punktwolkendichteraster.tif* ab:
 
 ![](images/LE10_punktwolkendichteraster.png)
 
-Laden sie das Punktwolkendichteraster in Ihr Projekt und wählen sie die Darstellung als
-"Einzelkanalpseudofarbe" mit einer ansprechenden Farbverlauf aus.
+Laden sie das Punktwolkendichteraster in Ihr Projekt und wählen Sie die Darstellung als
+"Einzelkanalpseudofarbe" mit einem ansprechenden Farbverlauf aus.
 
 ![](images/LE10_punktwolkendichteraster_ergebnis.png)
 
 ::: {style="border: 3px solid #ff8a0b; background-color: #ffffff; padding: 8px;"}
 **Frage:**
 
-1.  *Welche Muster der Punktwolkendichte können sie in der Karte feststellen und wie können diese
+1.  *Welche Muster der Punktwolkendichte können Sie in der Karte feststellen und wie können diese
     erklärt werden?*
 :::
 
 ### Kontrolle der Einzelpunktinformationen
 
-Zoomen sie anschließend in die Punktwolke rein. Mithilfe des Infotools können sie Informationen zu
+Zoomen Sie anschließend in die Punktwolke rein. Mithilfe des Infotools können sie Informationen zu
 einzelnen Punkten anzeigen lassen. Beantworten sie folgende Fragen:
 
 ::: {style="border: 3px solid #ff8a0b; background-color: #ffffff; padding: 8px;"}
@@ -174,25 +180,33 @@ einzelnen Punkten anzeigen lassen. Beantworten sie folgende Fragen:
 
 Im nächsten Schritt soll eine 3D-Karte der Punktwolke angefertigt werden. Dazu kann unter Ansicht-\>
 3D-Kartenansichten-\> Neue 3D-Kartenansicht eine 3D Ansicht angelegt werden. Diese erscheint
-zunächst in einem neuen QGIS-Fenster und enthält die Layer die auch in der 2D Ansicht aktiviert
+zunächst in einem neuen QGIS-Fenster und enthält die Layer, die auch in der 2D Ansicht aktiviert
 sind. Das Luftbild wird flach und deutlich unterhalb der Punktwolke angezeigt. Das kann in den
 Konfigurationen (Schraubenschlüsselsymbol) geändert werden. Dort muss der Geländetyp umgestellt
-werden. Da wir kein eigenen Geländemodell haben, nutzen wir die Option "online". Zusätzlich können
+werden. Da wir kein eigenes Geländemodell haben, nutzen wir die Option "online". Zusätzlich können
 für die Darstellung der Punkte die Effekte: *"Schatten anzeigen"*, *"Eye-Dome-Lightning"* und
 *"Umgebungsverdeckung aktiviert"* werden, um die Darstellung zu verbessern.
 
 ![3D Ansicht der Punktwolke und des Luftbildes](images/LE10_3D_Map.png)
 
+::: {.callout-warning}
+## Achtung: Absturz bei der Abfrage von WMS-Layern
+
+Der 3D Viewer in QGIS 3.4 ist noch nicht vollständig stabil und kann abstürzen, wenn Sie mit dem Werkzeug **Objekte abfragen**
+auf einen WMS-Layer in der Kartenansicht klicken, während eine
+**3D-Kartenansicht** geöffnet ist. Schließen Sie deshalb die 3D-Kartenansicht,
+bevor Sie WMS-Layer abfragen. Speichern Sie Ihr Projekt außerdem regelmäßig.
+:::
+
 ## Aufgabe 04: Zuschneiden der Punktwolke auf Bestandesgrenzen
 
 Im nächsten Schritt soll die Punktwolke auf die Grenzen eines Bestands zugeschnitten werden. Dazu
 muss eine neues Geopackage uebung10.gpkg mit einem Polygonlayer "*Bestandesgrenzen"* und dem KBS
-25832 angelegt werden. Anschließen erfassen sie manuell auf Basis des Luftbildes einen
-Fichtenbestand.
+EPSG:25832 angelegt werden. Anschließen digitalisieren Sie einen Fichtenbestand auf Basis des Luftbildes.
 
 ![Ausgewählter Fichtenbestand](images/LE10_Fichtenbestand.png)
 
-Nach dem das Geopackage mit der Grenze des Bestandes angelegt ist kann die Punktwolke auf diesen
+Nach dem das Geopackage mit der Grenze des Bestandes angelegt ist, kann die Punktwolke auf diesen
 Bereich mit folgendem Werkzeug zugeschnitten werde:
 
 ::: {style="border: 2px solid #afca0b; background-color: #fafafa; padding: 8px;"}
@@ -204,8 +218,8 @@ nun eine neue 3D-Kartenansicht zur Darstellung des Fichtenbestandes.
 
 ## Aufgabe 05: Erstellen eines 2D-Profils zur Bestimmung der Bestandeshöhen {#sec-hoehenprofile}
 
-QGIS bietet die Funktion 2D Transkete auch Höhenprofile genannt, für Punktwolkendaten zu erstellen.
-Diese Funktion ist sehr gut geeignet um Bestandesstrukturen zu analysieren (z.B. Schichtigkeit) oder
+QGIS bietet die Funktion *Geländehöhenprofil* an, um ein Transekt der Punktwolkendaten im Profil darzustellen.
+Diese Funktion ist sehr gut geeignet, um Bestandesstrukturen zu analysieren (z.B. Schichtigkeit) oder
 Höhen von Beständen oder Einzelbäumen manuell zu vermessen. Ein neues Höhenprofil kann wie folgt
 angelegt werden:
 
@@ -213,10 +227,10 @@ angelegt werden:
 `Ansicht` → `Geländehöhenprofil`
 :::
 
-Dies öffnet ein neues Fenster in QGIS in dem das Profil dargestellt werden kann. Zum anlegen eines
+Dieses öffnet ein neues Fenster in QGIS, in dem das Profil dargestellt werden kann. Zum Anlegen eines
 neuen Profile muss zunächst die Funktion "Kurve aufnehmen" gewählt werden und anschließend in der
 Karte eine Linie digitalisiert werden, entlang derer das Höhenprofil gezeichnet werden soll. Legen
-sie das Profil am besten längst durch den Fichtenbestand.
+Sie das Profil am besten längst durch den Fichtenbestand.
 
 ![](images/LE10_Hoehenprofil.png)
 
