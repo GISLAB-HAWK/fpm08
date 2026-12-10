@@ -234,7 +234,7 @@ Sie das Profil am besten längst durch den Fichtenbestand.
 
 ![](images/LE10_Hoehenprofil.png)
 
-Nutzen sie im Geländehöhenprofil das Messwerkzeug um folgende Fragen zu bestimmen:
+Nutzen Sie im Geländehöhenprofil das Messwerkzeug um folgende Fragen zu beantworten:
 
 ::: {style="border: 3px solid #ff8a0b; background-color: #ffffff; padding: 8px;"}
 **Fragen:**
