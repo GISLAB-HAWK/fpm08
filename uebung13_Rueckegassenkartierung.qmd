@@ -50,7 +50,7 @@ Die Studierenden sollen:
 Folgen sie der Anleitung aus LE01 @sec-projekt_management um eine neue Ordnerstruktur und ein neues
 QGIS-Projekt anzulegen. In der Übung bietet es sich an den Ordner *"daten"* weiter in die
 Unterordner *"vektor"* und *"raster"* zu unterteilen. Zusätzlich ist es für diese Übung sinnvoll
-einen Ordner "modelle" anzulegen. Prüfen sie außerdem ob Ihr Nutzerprofil korrekt geladen wurde und
+einen Ordner *"modelle"* anzulegen. Prüfen sie außerdem ob Ihr Nutzerprofil korrekt geladen wurde und
 ob die OTB-Funktionen im Werkzeugkasten vorhanden sind. Sollte dies nicht der Fall sein stellen sie
 ihr gesichertes Nutzerprofil wieder her (siehe auch LE01 @sec-nutzerprofil).
 

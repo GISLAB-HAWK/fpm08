@@ -48,7 +48,8 @@ QGIS kann unter Windows `.laz`- bzw. `.copc.laz`-Dateien oft nicht laden oder
 verarbeiten, wenn der Dateipfad **Leerzeichen**, **Umlaute (ä, ö, ü, ß)** oder
 andere **Sonderzeichen** enthält. Speichern Sie die Punktwolken daher in einem
 Ordner, dessen Pfad nur Buchstaben ohne Umlaute, Ziffern, `_` und `-`
-enthält, z. B. `D:\LE11\daten\als_punktwolke_solling_2023.copc.laz`.
+enthält, z. B. `D:\LE11\daten\als_punktwolke_solling_2023.copc.laz`. 
+Arbeiten Sie nicht über Netzlaufwerke oder USB, weil die Datenübertragungsrate zu gering sein kann.
 :::
 
 ## Aufgabe 01: Download und Import der Geodaten
