@@ -49,7 +49,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-39cbe70d8ad49dd0f8de25287be8b35c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -224,7 +224,7 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Inhaltsverzeichnis</h2>
    
   <ul>
-  <li><a href="#lernziele-aufgabenstellung" id="toc-lernziele-aufgabenstellung" class="nav-link active" data-scroll-target="#lernziele-aufgabenstellung"><span class="header-section-number">10.1</span> Lernziele &amp; Aufgabenstellung</a></li>
+  <li><a href="#lernziele-und-aufgabenstellung" id="toc-lernziele-und-aufgabenstellung" class="nav-link active" data-scroll-target="#lernziele-und-aufgabenstellung"><span class="header-section-number">10.1</span> Lernziele und Aufgabenstellung</a></li>
   <li><a href="#aufgabe-0-anlegen-eine-neuen-qgis-projektes" id="toc-aufgabe-0-anlegen-eine-neuen-qgis-projektes" class="nav-link" data-scroll-target="#aufgabe-0-anlegen-eine-neuen-qgis-projektes"><span class="header-section-number">10.2</span> Aufgabe 0: Anlegen eine neuen QGIS-Projektes</a></li>
   <li><a href="#aufgabe-01-download-und-import-der-geodaten" id="toc-aufgabe-01-download-und-import-der-geodaten" class="nav-link" data-scroll-target="#aufgabe-01-download-und-import-der-geodaten"><span class="header-section-number">10.3</span> Aufgabe 01: Download und Import der Geodaten</a>
   <ul class="collapse">
@@ -234,7 +234,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#aufgabe-02-untersuchung-der-eigenschaften-des-als-datensatzes" id="toc-aufgabe-02-untersuchung-der-eigenschaften-des-als-datensatzes" class="nav-link" data-scroll-target="#aufgabe-02-untersuchung-der-eigenschaften-des-als-datensatzes"><span class="header-section-number">10.4</span> Aufgabe 02: Untersuchung der Eigenschaften des ALS-Datensatzes</a>
   <ul class="collapse">
   <li><a href="#d-darstellung-der-als-daten" id="toc-d-darstellung-der-als-daten" class="nav-link" data-scroll-target="#d-darstellung-der-als-daten"><span class="header-section-number">10.4.1</span> 2D Darstellung der ALS-Daten</a></li>
-  <li><a href="#kontrolle-korrektur-des-koordinatenbezugssystems" id="toc-kontrolle-korrektur-des-koordinatenbezugssystems" class="nav-link" data-scroll-target="#kontrolle-korrektur-des-koordinatenbezugssystems"><span class="header-section-number">10.4.2</span> Kontrolle &amp; Korrektur des Koordinatenbezugssystems</a></li>
+  <li><a href="#kontrolle-und-korrektur-des-koordinatenbezugssystems" id="toc-kontrolle-und-korrektur-des-koordinatenbezugssystems" class="nav-link" data-scroll-target="#kontrolle-und-korrektur-des-koordinatenbezugssystems"><span class="header-section-number">10.4.2</span> Kontrolle und Korrektur des Koordinatenbezugssystems</a></li>
   <li><a href="#untersuchung-der-punktverteilung-und-berechnung-der-punktwolkendichte" id="toc-untersuchung-der-punktverteilung-und-berechnung-der-punktwolkendichte" class="nav-link" data-scroll-target="#untersuchung-der-punktverteilung-und-berechnung-der-punktwolkendichte"><span class="header-section-number">10.4.3</span> Untersuchung der Punktverteilung und Berechnung der Punktwolkendichte</a></li>
   <li><a href="#kontrolle-der-einzelpunktinformationen" id="toc-kontrolle-der-einzelpunktinformationen" class="nav-link" data-scroll-target="#kontrolle-der-einzelpunktinformationen"><span class="header-section-number">10.4.4</span> Kontrolle der Einzelpunktinformationen</a></li>
   </ul></li>
@@ -278,8 +278,8 @@ Lizenz: Creative Commons BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc
 
 -->
 <p><img src="images/LE10_cover.png" class="img-fluid" width="1435"></p>
-<section id="lernziele-aufgabenstellung" class="level2" data-number="10.1">
-<h2 data-number="10.1" class="anchored" data-anchor-id="lernziele-aufgabenstellung"><span class="header-section-number">10.1</span> Lernziele &amp; Aufgabenstellung</h2>
+<section id="lernziele-und-aufgabenstellung" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="lernziele-und-aufgabenstellung"><span class="header-section-number">10.1</span> Lernziele und Aufgabenstellung</h2>
 <p><strong>Lernziele</strong></p>
 <p>Die Studierenden sollen:</p>
 <ul>
@@ -348,8 +348,8 @@ Tipp
 <h3 data-number="10.4.1" class="anchored" data-anchor-id="d-darstellung-der-als-daten"><span class="header-section-number">10.4.1</span> 2D Darstellung der ALS-Daten</h3>
 <p>Nach dem Import der ALS-Daten werden diese als einzelne Punkte im QGIS angezeigt. Standardmäßig werden die Punkte nach ihrer Klasse eingefärbt. Unter Layer-&gt;Eigenschaften-&gt;Symbolisierung können auch andere Visualisierung gewählt werden. Testen Sie verschiedene Darstellungsmöglichkeiten.</p>
 </section>
-<section id="kontrolle-korrektur-des-koordinatenbezugssystems" class="level3" data-number="10.4.2">
-<h3 data-number="10.4.2" class="anchored" data-anchor-id="kontrolle-korrektur-des-koordinatenbezugssystems"><span class="header-section-number">10.4.2</span> Kontrolle &amp; Korrektur des Koordinatenbezugssystems</h3>
+<section id="kontrolle-und-korrektur-des-koordinatenbezugssystems" class="level3" data-number="10.4.2">
+<h3 data-number="10.4.2" class="anchored" data-anchor-id="kontrolle-und-korrektur-des-koordinatenbezugssystems"><span class="header-section-number">10.4.2</span> Kontrolle und Korrektur des Koordinatenbezugssystems</h3>
 <p>Im ersten Schritt werden die Metadaten der ALS-Daten überprüft. Öffnen Sie dazu die Layereigenschaften und betrachten Sie die dort angegeben Informationen:</p>
 <p><img src="images/LE10_Layereigenschaften.png" class="img-fluid"></p>
 <p>Insgesamt enthält der Datensatz 16,7 Millionen Punkte, allerdings ist kein Koordinatenbezugsystem (KBS) angegeben. Für die spätere Verarbeitung ist es wichtig, dass ein korrektes KBS zugewiesen wird. Dies kann mit den Punktwolkenverarbeitungswerkzeugen in QGIS wie folgt zugewiesen werden:</p>
