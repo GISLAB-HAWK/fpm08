@@ -169,7 +169,7 @@ Abschnitte in diesem Beispiel für die Maschinenbefahrbarkeit kein Problem. Mith
 ## Aufgabe 03 Berechnung von Bestandeshöhen
 
 Bestandeshöhen können auf Basis des Gelände- und des Oberflächenmodelles
-ermittelt und damit die Bestandesstrukturen visualisiert werden. 
+ermittelt und damit Bestandesstrukturen visualisiert werden. 
 Importieren Sie die tif-Datei des Oberflächenmodelles *dom1* in das QGIS Projekt.
 
 ### Normalisieren der Höhenmodelle
@@ -187,7 +187,7 @@ Geben Sie als Rasterrechnerausdruck ein: dom1 - dgm1. Das Ergebnis speichern Sie
 ### Visualisierung als Bestandeshöhenmodell  {#sec-LE12_ndom}
 
 Das normalisierte Oberflächenmodell **nDOM** wird auch als Bestandeshöhen- oder Vegetationshöhenmodell bezeichnet. Zur Interpretation können die Bestandeshöhen als Pseudofarben dargestellt werden. Dazu öffnen Sie die Layereigenschaften und wählen dort als Symbolisierung „Einkanalpseudofarben“. Da die Bestände keine
-negative Höhe haben können, setzen Sie den Minimumwert auf 0. Den Maximumwert können Sie auf 40 m
+negativen Höhe haben können, setzen Sie den Minimumwert auf 0. Den Maximumwert können Sie auf 40 m
 runden. Als Farbverlauf bietet sich die „Viridis“ Palette an. Damit die Farben gut interpretiert
 werden können, verwenden wir den Modus „Gleiches Intervall“ mit **9** Klassen. Daraus ergeben sich 5m
 Höhenklassen.
@@ -196,9 +196,9 @@ Höhenklassen.
 
 ### Berechnung der maximalen Baumhöhe pro Bestand
 
-Für die ausgewählten Bestände sollen nun die maximalen Baumhöhen aus dem nDOM bestimmt werden. Dazu
+Für die ausgewählten Bestände sollen nun maximale Baumhöhen aus dem nDOM bestimmt werden. Dazu
 müssen alle Pixel, die in einem Bestand liegen, extrahiert und der Maximalwert bestimmt werden. QGIS
-bietet dafür die Rasteranalysefunktion „Zonenstatistik“ an, die sie in den Verarbeitungswerkzeugen
+bietet dafür die Rasteranalysefunktion „Zonenstatistik“ an, die sie in der Verarbeitungswerkzeugkiste
 finden können. Wählen sie in dieser Funktion folgende Parameter:
 
 -   Eingabelayer: Bestandesgrenzen_subset
@@ -217,10 +217,8 @@ Abhängigkeit ihrer maximalen Höhe eingefärbt werden. Wählen sie dazu eine pa
 
 ## Aufgabe 04 Berechnung der Bestandesoberhöhe
 
-Bestandesoberhöhen sind in der Forstplanung definierte Werte (z.B. die Oberhöhe H100 oder die
-Weise'sche Oberhöhe). Die Bestimmung dieser Höhenwerte erfordert die terrestrische Kluppung der BHDs
-sämtlicher Bäume der jeweiligen Schicht. Das vorgestellte Vorgehen zur Auswertung von Gelände- und Oberflächenmodellen berechnet die maximale Bestandeshöhe anhand des maximalen Pixelwertes des nDOM innerhalb der Bestandesgrenzen. Die maximale Bestandeshöhe ist üblicherweise deutlich höher als die Oberhöhe
-H100 und kann von den Extremwerten eines einzelnen Baumes bestimmt werden. Ein geeigneteres Verfahren zur Bestimmung der Oberhöhen aus
+Bestandesoberhöhen sind in der Forstplanung definierte Werte (z.B. Oberhöhe H100 oder Weise'sche Oberhöhe). Die Bestimmung dieser Höhenwerte erfordert die terrestrische Kluppung der BHDs sämtlicher Bäume der jeweiligen Schicht. Das vorgestellte Vorgehen zur Auswertung von Gelände- und Oberflächenmodellen berechnet die maximale Bestandeshöhe anhand des maximalen Pixelwertes des nDOM innerhalb der Bestandesgrenzen. Die maximale Bestandeshöhe ist üblicherweise deutlich höher als die Oberhöhe
+H100 weil sie von den Extremwerten eines einzelnen Baumes beeinflusst wird. Ein geeigneteres Verfahren zur Bestimmung der Oberhöhen aus
 ALS-Daten ist die Verwendung von Höhenperzentilen der Baumhöhenverteilung. Dieses setzt allerdings eine Einzelbaumsegmentierung und Baumhöhenbestimmung voraus.
 
 ### Installation des ALS Tree Segmentation Plugins
@@ -295,7 +293,7 @@ Die Kronenspitzen und -polgone werden anschliessend in QGIS geladen.
 
 ### Berechnung der Bestandesoberhöhen
 
-#### Kronenspitzen und Abteilungsnummern verknüpfen
+#### Kronenspitzen mit Abteilungsnummern verknüpfen
 
 Wir verschneiden in diesem Arbeitsschritt die Kronenspitzen mit den Bestandeseinheiten.
 
@@ -334,7 +332,7 @@ Das 95% Perzentil der Höhenverteilung kann jetzt für jede Bestandeseinheit (Te
 ![](images/LE12_percentile.png)
 
 ::: {style="border: 3px solid #ff8a0b; background-color: #ffffff; padding: 8px;"}
-1.  *Welche Oberhöhe die Teilfläche ABT 17a1 des FoA Heiligenstadt?*
+1.  *Welche Oberhöhe hat die Teilfläche ABT 17a1 des FoA Heiligenstadt?*
 
 2.  *Welche maximale Baumhöhe hat ABT 17a1 (vergl. das Ergebnis in in der Datei 'Baumhoehe_max.gpkg`)?*
 
