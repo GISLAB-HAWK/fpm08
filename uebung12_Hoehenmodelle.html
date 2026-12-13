@@ -399,7 +399,7 @@ Lizenz: Creative Commons BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc
 </section>
 <section id="aufgabe-03-berechnung-von-bestandeshöhen" class="level2" data-number="12.5">
 <h2 data-number="12.5" class="anchored" data-anchor-id="aufgabe-03-berechnung-von-bestandeshöhen"><span class="header-section-number">12.5</span> Aufgabe 03 Berechnung von Bestandeshöhen</h2>
-<p>Bestandeshöhen können auf Basis des Gelände- und des Oberflächenmodelles ermittelt und damit die Bestandesstrukturen visualisiert werden. Importieren Sie die tif-Datei des Oberflächenmodelles <em>dom1</em> in das QGIS Projekt.</p>
+<p>Bestandeshöhen können auf Basis des Gelände- und des Oberflächenmodelles ermittelt und damit Bestandesstrukturen visualisiert werden. Importieren Sie die tif-Datei des Oberflächenmodelles <em>dom1</em> in das QGIS Projekt.</p>
 <section id="normalisieren-der-höhenmodelle" class="level3" data-number="12.5.1">
 <h3 data-number="12.5.1" class="anchored" data-anchor-id="normalisieren-der-höhenmodelle"><span class="header-section-number">12.5.1</span> Normalisieren der Höhenmodelle</h3>
 <p>Das Gelände- und Oberflächenmodell enthält Höhenmessdaten, die sich auf den Geoid, also Höhen über dem Meeresspiegel (Normalnull) beziehen. Zur Ermittlung der Bestandeshöhe müssen wir die Höhendaten normalisieren. Dazu wird die Höhe des Geländemodelles von der Höhe des Oberflächenmodelles abgezogen. Zu Berechnung der Differenz verwenden wir den bereits bekannten Rasterrechner:</p>
@@ -408,7 +408,7 @@ Lizenz: Creative Commons BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc
 </section>
 <section id="sec-LE12_ndom" class="level3" data-number="12.5.2">
 <h3 data-number="12.5.2" class="anchored" data-anchor-id="sec-LE12_ndom"><span class="header-section-number">12.5.2</span> Visualisierung als Bestandeshöhenmodell</h3>
-<p>Das normalisierte Oberflächenmodell <strong>nDOM</strong> wird auch als Bestandeshöhen- oder Vegetationshöhenmodell bezeichnet. Zur Interpretation können die Bestandeshöhen als Pseudofarben dargestellt werden. Dazu öffnen Sie die Layereigenschaften und wählen dort als Symbolisierung „Einkanalpseudofarben“. Da die Bestände keine negative Höhe haben können, setzen Sie den Minimumwert auf 0. Den Maximumwert können Sie auf 40 m runden. Als Farbverlauf bietet sich die „Viridis“ Palette an. Damit die Farben gut interpretiert werden können, verwenden wir den Modus „Gleiches Intervall“ mit <strong>9</strong> Klassen. Daraus ergeben sich 5m Höhenklassen.</p>
+<p>Das normalisierte Oberflächenmodell <strong>nDOM</strong> wird auch als Bestandeshöhen- oder Vegetationshöhenmodell bezeichnet. Zur Interpretation können die Bestandeshöhen als Pseudofarben dargestellt werden. Dazu öffnen Sie die Layereigenschaften und wählen dort als Symbolisierung „Einkanalpseudofarben“. Da die Bestände keine negativen Höhe haben können, setzen Sie den Minimumwert auf 0. Den Maximumwert können Sie auf 40 m runden. Als Farbverlauf bietet sich die „Viridis“ Palette an. Damit die Farben gut interpretiert werden können, verwenden wir den Modus „Gleiches Intervall“ mit <strong>9</strong> Klassen. Daraus ergeben sich 5m Höhenklassen.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/LE12_nDSM_Heiligenstadt.png" class="img-fluid figure-img"></p>
@@ -418,7 +418,7 @@ Lizenz: Creative Commons BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc
 </section>
 <section id="berechnung-der-maximalen-baumhöhe-pro-bestand" class="level3" data-number="12.5.3">
 <h3 data-number="12.5.3" class="anchored" data-anchor-id="berechnung-der-maximalen-baumhöhe-pro-bestand"><span class="header-section-number">12.5.3</span> Berechnung der maximalen Baumhöhe pro Bestand</h3>
-<p>Für die ausgewählten Bestände sollen nun die maximalen Baumhöhen aus dem nDOM bestimmt werden. Dazu müssen alle Pixel, die in einem Bestand liegen, extrahiert und der Maximalwert bestimmt werden. QGIS bietet dafür die Rasteranalysefunktion „Zonenstatistik“ an, die sie in den Verarbeitungswerkzeugen finden können. Wählen sie in dieser Funktion folgende Parameter:</p>
+<p>Für die ausgewählten Bestände sollen nun maximale Baumhöhen aus dem nDOM bestimmt werden. Dazu müssen alle Pixel, die in einem Bestand liegen, extrahiert und der Maximalwert bestimmt werden. QGIS bietet dafür die Rasteranalysefunktion „Zonenstatistik“ an, die sie in der Verarbeitungswerkzeugkiste finden können. Wählen sie in dieser Funktion folgende Parameter:</p>
 <ul>
 <li><p>Eingabelayer: Bestandesgrenzen_subset</p></li>
 <li><p>Rasterlayer: ndom.tif</p></li>
@@ -431,7 +431,7 @@ Lizenz: Creative Commons BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc
 </section>
 <section id="aufgabe-04-berechnung-der-bestandesoberhöhe" class="level2" data-number="12.6">
 <h2 data-number="12.6" class="anchored" data-anchor-id="aufgabe-04-berechnung-der-bestandesoberhöhe"><span class="header-section-number">12.6</span> Aufgabe 04 Berechnung der Bestandesoberhöhe</h2>
-<p>Bestandesoberhöhen sind in der Forstplanung definierte Werte (z.B. die Oberhöhe H100 oder die Weise’sche Oberhöhe). Die Bestimmung dieser Höhenwerte erfordert die terrestrische Kluppung der BHDs sämtlicher Bäume der jeweiligen Schicht. Das vorgestellte Vorgehen zur Auswertung von Gelände- und Oberflächenmodellen berechnet die maximale Bestandeshöhe anhand des maximalen Pixelwertes des nDOM innerhalb der Bestandesgrenzen. Die maximale Bestandeshöhe ist üblicherweise deutlich höher als die Oberhöhe H100 und kann von den Extremwerten eines einzelnen Baumes bestimmt werden. Ein geeigneteres Verfahren zur Bestimmung der Oberhöhen aus ALS-Daten ist die Verwendung von Höhenperzentilen der Baumhöhenverteilung. Dieses setzt allerdings eine Einzelbaumsegmentierung und Baumhöhenbestimmung voraus.</p>
+<p>Bestandesoberhöhen sind in der Forstplanung definierte Werte (z.B. Oberhöhe H100 oder Weise’sche Oberhöhe). Die Bestimmung dieser Höhenwerte erfordert die terrestrische Kluppung der BHDs sämtlicher Bäume der jeweiligen Schicht. Das vorgestellte Vorgehen zur Auswertung von Gelände- und Oberflächenmodellen berechnet die maximale Bestandeshöhe anhand des maximalen Pixelwertes des nDOM innerhalb der Bestandesgrenzen. Die maximale Bestandeshöhe ist üblicherweise deutlich höher als die Oberhöhe H100 weil sie von den Extremwerten eines einzelnen Baumes beeinflusst wird. Ein geeigneteres Verfahren zur Bestimmung der Oberhöhen aus ALS-Daten ist die Verwendung von Höhenperzentilen der Baumhöhenverteilung. Dieses setzt allerdings eine Einzelbaumsegmentierung und Baumhöhenbestimmung voraus.</p>
 <section id="installation-des-als-tree-segmentation-plugins" class="level3" data-number="12.6.1">
 <h3 data-number="12.6.1" class="anchored" data-anchor-id="installation-des-als-tree-segmentation-plugins"><span class="header-section-number">12.6.1</span> Installation des ALS Tree Segmentation Plugins</h3>
 <div class="quarto-figure quarto-figure-center">
@@ -487,8 +487,8 @@ Lizenz: Creative Commons BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc
 </section>
 <section id="berechnung-der-bestandesoberhöhen" class="level3" data-number="12.6.4">
 <h3 data-number="12.6.4" class="anchored" data-anchor-id="berechnung-der-bestandesoberhöhen"><span class="header-section-number">12.6.4</span> Berechnung der Bestandesoberhöhen</h3>
-<section id="kronenspitzen-und-abteilungsnummern-verknüpfen" class="level4" data-number="12.6.4.1">
-<h4 data-number="12.6.4.1" class="anchored" data-anchor-id="kronenspitzen-und-abteilungsnummern-verknüpfen"><span class="header-section-number">12.6.4.1</span> Kronenspitzen und Abteilungsnummern verknüpfen</h4>
+<section id="kronenspitzen-mit-abteilungsnummern-verknüpfen" class="level4" data-number="12.6.4.1">
+<h4 data-number="12.6.4.1" class="anchored" data-anchor-id="kronenspitzen-mit-abteilungsnummern-verknüpfen"><span class="header-section-number">12.6.4.1</span> Kronenspitzen mit Abteilungsnummern verknüpfen</h4>
 <p>Wir verschneiden in diesem Arbeitsschritt die Kronenspitzen mit den Bestandeseinheiten.</p>
 <p><code>Verarbeitung</code> → <code>Werkzeugkiste</code> → <code>Vektoren allgemein</code>→ <code>Attribute nach Position verknüpfen</code></p>
 <ul>
@@ -514,7 +514,7 @@ Lizenz: Creative Commons BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc
 <p><img src="images/LE12_percentile.png" class="img-fluid"></p>
 <div style="border: 3px solid #ff8a0b; background-color: #ffffff; padding: 8px;">
 <ol type="1">
-<li><p><em>Welche Oberhöhe die Teilfläche ABT 17a1 des FoA Heiligenstadt?</em></p></li>
+<li><p><em>Welche Oberhöhe hat die Teilfläche ABT 17a1 des FoA Heiligenstadt?</em></p></li>
 <li><p><em>Welche maximale Baumhöhe hat ABT 17a1 (vergl. das Ergebnis in in der Datei ’Baumhoehe_max.gpkg`)?</em></p></li>
 </ol>
 <p>3 <em>Überprüfen Sie die Plausibilität der Maximal- und Oberhöhen mit der Funktion “Geländehöhenprofil” aus der Übung 10 (siehe <a href="uebung10_Laserscanning.html#sec-hoehenprofile" class="quarto-xref"><span>Kapitel 10.7</span></a>)</em></p>
