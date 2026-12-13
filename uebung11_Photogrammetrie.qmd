@@ -16,7 +16,7 @@ Lizenz: Creative Commons BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc
 
 ![Abb.1: Vergleich ALS- und bild-basierte Punktwolken](images/LE11_cover.png){width="714"}
 
-## Lernziele & Aufgabenstellung
+## Lernziele und Aufgabenstellung
 
 **Lernziele**
 

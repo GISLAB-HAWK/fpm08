@@ -16,7 +16,7 @@ Lizenz: Creative Commons BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc
 
 ![](images/LE10_cover.png){width="1435"}
 
-## Lernziele & Aufgabenstellung
+## Lernziele und Aufgabenstellung
 
 **Lernziele**
 
@@ -85,7 +85,7 @@ Nach dem Import der ALS-Daten werden diese als einzelne Punkte im QGIS angezeigt
 werden die Punkte nach ihrer Klasse eingefärbt. Unter Layer-\>Eigenschaften-\>Symbolisierung können
 auch andere Visualisierung gewählt werden. Testen Sie verschiedene Darstellungsmöglichkeiten.
 
-### Kontrolle & Korrektur des Koordinatenbezugssystems
+### Kontrolle und Korrektur des Koordinatenbezugssystems
 
 Im ersten Schritt werden die Metadaten der ALS-Daten überprüft. Öffnen Sie dazu die
 Layereigenschaften und betrachten Sie die dort angegeben Informationen:
